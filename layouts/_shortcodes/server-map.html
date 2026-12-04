@@ -18,7 +18,8 @@
 <div class="sqrl-map" data-sqrl-map data-you-x="{{ $youX }}" data-you-y="{{ $youY }}">
   <div class="sqrl-map__stage">
     <div class="sqrl-map__canvas">
-      <img class="sqrl-map__img" src="{{ "images/world-dots.svg" | relURL }}" alt="" aria-hidden="true">
+      {{- /* the dotted world map is used as a mask so it takes the theme's colour */}}
+      <div class="sqrl-map__img" style="--sqrl-dots-img:url('{{ "images/world-dots.svg" | relURL }}')" aria-hidden="true"></div>
       <svg class="sqrl-map__lines" viewBox="0 0 360 140" preserveAspectRatio="none" aria-hidden="true">
         <path class="sqrl-map__tunnel" d="" pathLength="1"></path>
       </svg>
@@ -26,7 +27,7 @@
       {{- range $i, $c := $cities }}
       {{- $x := add .lon 180 -}}{{- $y := sub 83 .lat -}}
       {{- $tier := cond (le .ms 25) "fastest" (cond (le .ms 60) "fast" (cond (le .ms 120) "slow" "slowest")) }}
-      <button type="button" class="sqrl-pin sqrl-pin--{{ $tier }}" style="left:{{ div $x 3.6 }}%;top:{{ div $y 1.4 }}%"
+      <button type="button" class="sqrl-pin sqrl-pin--{{ $tier }}{{ if gt $x 320 }} sqrl-pin--east{{ end }}" style="left:{{ div $x 3.6 }}%;top:{{ div $y 1.4 }}%"
         data-i="{{ $i }}" data-city="{{ .name }}" data-cc="{{ .cc }}" data-x="{{ $x }}" data-y="{{ $y }}" data-ms="{{ .ms }}" data-tier="{{ $tier }}"
         tabindex="-1" aria-hidden="true">
         <span class="sqrl-pin__dot"></span>
@@ -49,7 +50,7 @@
       </div>
       <span class="sqrl-map__detail">Pick a city, or let SQrL choose.</span>
     </div>
-    <button type="button" class="btn btn-sqrl-light sqrl-map__fastest" data-sqrl-fastest><i class="fas fa-bolt me-2"></i>Connect to fastest</button>
+    <button type="button" class="sqrl-btn sqrl-map__fastest" data-sqrl-fastest>Connect to fastest</button>
     <ul class="sqrl-map__cities" aria-label="Server locations">
       {{- range $i, $c := $cities }}
       {{- $tier := cond (le .ms 25) "fastest" (cond (le .ms 60) "fast" (cond (le .ms 120) "slow" "slowest")) }}

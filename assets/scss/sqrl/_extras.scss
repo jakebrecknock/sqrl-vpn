@@ -1,0 +1,193 @@
+// ---------- Medium screens ----------
+@media (max-width: 991.98px) {
+  .sqrl-hero {
+    min-height: 0;
+    padding-top: 2.5rem;
+  }
+  .sqrl-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  // on one column, the demo comes right after the tagline, before the contents
+  .sqrl-hero__main {
+    display: contents;
+  }
+  .sqrl-hero__main > * {
+    order: 1;
+  }
+  .sqrl-demo {
+    order: 2;
+    margin-top: 2rem;
+  }
+  .sqrl-contents {
+    order: 3;
+  }
+  .sqrl-about,
+  .sqrl-what__intro {
+    grid-template-columns: minmax(0, 1fr);
+    > *,
+    > .sqrl-hop__tag,
+    > h2,
+    > p:not(.sqrl-hop__tag),
+    > .sqrl-lede,
+    > p:last-child,
+    > .sqrl-crew {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+  .sqrl-about > p:not(.sqrl-hop__tag) {
+    margin-top: 0.5rem;
+  }
+  .sqrl-spec {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sqrl-readout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    li:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    li:nth-child(n + 3) {
+      border-top: 1px solid var(--sqrl-rule);
+    }
+  }
+  .sqrl-ctable__search {
+    margin-left: 0;
+  }
+}
+
+// ---------- Small screens ----------
+@media (max-width: 767.98px) {
+  .sqrl-themes-item {
+    margin-left: 0.25rem;
+    padding-left: 0.5rem;
+  }
+  .sqrl-themes__name {
+    display: none;
+  }
+  .sqrl-cards--comp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sqrl-hop {
+    padding: 4.5rem 1.25rem 5rem;
+  }
+}
+@media (max-width: 575.98px) {
+  .sqrl-hero {
+    padding: 2rem 1.1rem 3rem;
+  }
+  .sqrl-wordmark {
+    font-size: 26vw;
+  }
+  .sqrl-hero__tagline {
+    font-size: 1.1rem;
+  }
+  .sqrl-contents a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    code {
+      grid-row: 1;
+      grid-column: 1 / -1;
+      padding-top: 0;
+    }
+    b {
+      grid-row: 2;
+      grid-column: 1;
+    }
+    &::after {
+      grid-row: 2;
+      grid-column: 2;
+    }
+    span {
+      grid-row: 3;
+      grid-column: 1 / -1;
+    }
+  }
+  .sqrl-demo__rows > div {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+  .sqrl-hop {
+    padding: 4rem 1.1rem 4.5rem;
+  }
+  .sqrl-crew {
+    grid-template-columns: minmax(0, 1fr);
+    li + li {
+      padding-left: 0;
+      border-left: 0;
+      border-top: 1px solid var(--sqrl-rule);
+    }
+  }
+  .sqrl-readout b {
+    font-size: 2.2rem;
+  }
+  .sqrl-readout li {
+    padding: 1.1rem 0.75rem 1rem;
+  }
+  .sqrl-readout li:nth-child(odd) {
+    padding-left: 0;
+  }
+  .sqrl-ctable__search,
+  .sqrl-ctable__search input {
+    width: 100%;
+  }
+  // Area and Level are already shown by the filter buttons
+  .sqrl-ctable__table {
+    th:nth-child(3), td:nth-child(3),
+    th:nth-child(4), td:nth-child(4) {
+      display: none;
+    }
+    .sqrl-ctable__n {
+      width: 2.5rem;
+    }
+    .sqrl-ctable__q,
+    thead th:last-child {
+      width: auto;
+    }
+  }
+  .sqrl-footer__logo {
+    font-size: 2.2rem;
+  }
+}
+
+// ---------- Reduced motion ----------
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+// ---------- Printing: always Daylight, no controls ----------
+@media print {
+  :root,
+  :root[data-sqrl-theme] {
+    @include sqrl-theme-vars(map-get($sqrl-themes, daylight));
+  }
+  body {
+    background: #fff !important;
+  }
+  .sqrl-rail,
+  .sqrl-themes,
+  .sqrl-pager,
+  .sqrl-ctable__filters,
+  .sqrl-demo,
+  .sqrl-map__panel button {
+    display: none !important;
+  }
+  .sqrl-hero {
+    min-height: 0;
+  }
+  .sqrl-hop::before {
+    background: #fff;
+  }
+  .sqrl-wordmark {
+    border-bottom: 0;
+  }
+}

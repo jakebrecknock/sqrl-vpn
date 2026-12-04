@@ -1,0 +1,10 @@
+{{- /* SQrL: colour themes. Hidden without JavaScript (the site then uses Daylight).
+       The choice is remembered in this browser. Press "t" anywhere to cycle. */ -}}
+<div class="sqrl-themes" role="group" aria-label="Colour theme" hidden>
+  <span class="sqrl-themes__name" aria-hidden="true"></span>
+  {{- range slice "daylight" "night" "terminal" "blueprint" }}
+  <button type="button" class="sqrl-swatch sqrl-swatch--{{ . }}" data-theme="{{ . }}" aria-pressed="false" title="{{ title . }} theme">
+    <span class="visually-hidden">{{ title . }} theme</span>
+  </button>
+  {{- end }}
+</div>

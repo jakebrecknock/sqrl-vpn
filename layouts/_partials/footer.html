@@ -6,17 +6,23 @@
       <a class="sqrl-footer__logo" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
       <p>{{ .Site.Params.description }}</p>
     </div>
-    <nav class="sqrl-footer__nav" aria-label="Footer">
-      <p class="sqrl-footer__label">Explore</p>
+    <nav class="sqrl-footer__col" aria-label="Footer">
+      <p class="sqrl-footer__label">Pages</p>
       {{ range .Site.Menus.main -}}
         <a href="{{ with .Page }}{{ .RelPermalink }}{{ else }}{{ .URL | relLangURL }}{{ end }}">{{ .Name }}</a>
       {{ end -}}
     </nav>
-    <nav class="sqrl-footer__nav" aria-label="Elsewhere">
+    <nav class="sqrl-footer__col" aria-label="Elsewhere">
       <p class="sqrl-footer__label">Elsewhere</p>
-      {{ with .Site.Params.github_site_repo }}<a href="{{ . }}" target="_blank" rel="noopener"><i class="fab fa-github me-2"></i>Site source</a>{{ end }}
-      {{ with .Site.Params.author_site }}<a href="{{ . }}" target="_blank" rel="noopener"><i class="fas fa-user me-2"></i>Jake’s site</a>{{ end }}
+      {{ with .Site.Params.github_site_repo }}<a href="{{ . }}" target="_blank" rel="noopener">Site source on GitHub ↗</a>{{ end }}
+      {{ with .Site.Params.author_site }}<a href="{{ . }}" target="_blank" rel="noopener">Jake’s site ↗</a>{{ end }}
     </nav>
+    <div class="sqrl-footer__col sqrl-footer__keys">
+      <p class="sqrl-footer__label">Keyboard</p>
+      <p><kbd>t</kbd> change colours</p>
+      <p><kbd>/</kbd> search</p>
+      <p><kbd>←</kbd> <kbd>→</kbd> previous / next page</p>
+    </div>
   </div>
   <div class="sqrl-footer__bottom">
     {{ partial "footer/copyright.html" . -}}

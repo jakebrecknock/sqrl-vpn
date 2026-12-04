@@ -3,105 +3,140 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const root = document.documentElement;
 
-  // ---------- Reading progress bar (all pages) ----------
-  const bar = document.createElement('div');
-  bar.className = 'sqrl-progress';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-
-  // ---------- Back-to-top button ----------
-  const topBtn = document.createElement('button');
-  topBtn.type = 'button';
-  topBtn.className = 'sqrl-top';
-  topBtn.setAttribute('aria-label', 'Back to top');
-  topBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
-  document.body.appendChild(topBtn);
-
-  const nav = $('.td-navbar');
-  let ticking = false;
-  const onScroll = () => {
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    const p = max > 0 ? h.scrollTop / max : 0;
-    bar.style.transform = `scaleX(${p})`;
-    topBtn.classList.toggle('is-visible', h.scrollTop > 600);
-    if (nav) nav.classList.toggle('sqrl-scrolled', h.scrollTop > 8);
-    ticking = false;
+  // ---------- Colour themes ----------
+  // The starting theme is set in hooks/head-end.html before the page draws.
+  const THEMES = {
+    daylight: { scheme: 'light', bar: '#f2f3ef', label: 'Daylight' },
+    night: { scheme: 'dark', bar: '#101215', label: 'Night' },
+    terminal: { scheme: 'dark', bar: '#060906', label: 'Terminal' },
+    blueprint: { scheme: 'dark', bar: '#0f3460', label: 'Blueprint' },
   };
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
-
-  // ---------- Scroll reveal ----------
-  const revealTargets = $$([
-    '.sqrl-section-title', '.sqrl-kicker', '.sqrl-about', '.sqrl-lede',
-    '.sqrl-card', '.sqrl-feature', '.sqrl-stat', '.sqrl-map', '.sqrl-arch',
-    '.sqrl-index__card', '.td-content > h2', '.sqrl-pager',
-  ].join(','));
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    revealTargets.forEach((el) => {
-      el.classList.add('sqrl-reveal');
-      // stagger siblings in a grid
-      const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains(el.classList[0])) : [];
-      const i = sibs.indexOf(el);
-      if (i > 0) el.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
+  const order = Object.keys(THEMES);
+  const current = () => (THEMES[root.dataset.sqrlTheme] ? root.dataset.sqrlTheme : 'daylight');
+  const pickers = $$('.sqrl-themes');
+  const showTheme = () => {
+    const t = current();
+    pickers.forEach((p) => {
+      p.hidden = false;
+      $$('.sqrl-swatch', p).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
+      const name = $('.sqrl-themes__name', p);
+      if (name) name.textContent = THEMES[t].label.toLowerCase();
     });
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    revealTargets.forEach((el) => io.observe(el));
-  }
-
-  // ---------- Card spotlight (follows the pointer) ----------
-  $$('.sqrl-card, .sqrl-feature, .sqrl-index__card, .sqrl-arch__node').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      el.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
-  // ---------- Hero: soft light that follows the pointer ----------
-  const hero = $('.sqrl-hero');
-  if (hero) {
-    const fx = document.createElement('div');
-    fx.className = 'sqrl-hero__fx';
-    fx.setAttribute('aria-hidden', 'true');
-    hero.prepend(fx);
+  };
+  let fadeTimer;
+  const setTheme = (t) => {
+    if (!THEMES[t]) return;
     if (!reduceMotion) {
-      hero.addEventListener('pointermove', (e) => {
-        const r = hero.getBoundingClientRect();
-        hero.style.setProperty('--hx', `${((e.clientX - r.left) / r.width) * 100}%`);
-        hero.style.setProperty('--hy', `${((e.clientY - r.top) / r.height) * 100}%`);
-      });
+      root.classList.add('sqrl-theme-fade');
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => root.classList.remove('sqrl-theme-fade'), 450);
+    }
+    root.dataset.sqrlTheme = t;
+    root.setAttribute('data-bs-theme', THEMES[t].scheme);
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEMES[t].bar);
+    try { localStorage.setItem('sqrl-theme', t); } catch (e) { /* private mode: just don't remember */ }
+    showTheme();
+  };
+  pickers.forEach((p) => p.addEventListener('click', (e) => {
+    const b = e.target.closest('.sqrl-swatch');
+    if (b) setTheme(b.dataset.theme);
+  }));
+  showTheme();
+
+  // ---------- Hero: "who can see what" switch ----------
+  const hero = $('.sqrl-hero');
+  const demo = $('[data-sqrl-demo]');
+  if (hero && demo) {
+    const sw = $('[data-sqrl-switch]', demo);
+    const fields = $$('[data-off][data-on]', hero);
+    const glyphs = 'abcdef0123456789';
+    const scramble = (el, target) => {
+      if (reduceMotion || !el.hasAttribute('data-scramble') && target.length < 4) { el.textContent = target; return; }
+      const from = el.textContent;
+      const len = Math.max(from.length, target.length);
+      const t0 = performance.now();
+      const dur = 420;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        const fixed = Math.floor(k * len);
+        let s = '';
+        for (let i = 0; i < len; i += 1) {
+          if (i < fixed) s += target[i] || '';
+          else if (i < target.length) s += target[i] === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0];
+        }
+        el.textContent = s;
+        if (k < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(step);
+    };
+    let on = false;
+    let touched = false;
+    const set = (v) => {
+      on = v;
+      sw.setAttribute('aria-checked', String(on));
+      hero.classList.toggle('is-on', on);
+      fields.forEach((el) => scramble(el, on ? el.dataset.on : el.dataset.off));
+    };
+    sw.addEventListener('click', () => { touched = true; set(!on); });
+    // Show the idea once on arrival: after a moment the switch flips itself on.
+    if (!reduceMotion) {
+      setTimeout(() => {
+        if (!touched && window.scrollY < 200 && document.visibilityState === 'visible') set(true);
+      }, 1600);
     }
   }
 
-  // ---------- Count-up numbers ----------
-  const counters = $$('[data-count]');
-  if (counters.length && 'IntersectionObserver' in window && !reduceMotion) {
-    const co = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        co.unobserve(el);
-        const end = Number(el.dataset.count);
-        const suffix = el.dataset.suffix || '';
-        const t0 = performance.now();
-        const dur = 1100;
-        const step = (t) => {
-          const k = Math.min(1, (t - t0) / dur);
-          const eased = 1 - Math.pow(1 - k, 3);
-          el.textContent = `${Math.round(end * eased)}${suffix}`;
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
+  // ---------- Homepage route rail ("traceroute") ----------
+  const hops = $$('[data-hop]');
+  if (hops.length > 1) {
+    const rail = document.createElement('nav');
+    rail.className = 'sqrl-rail';
+    rail.setAttribute('aria-label', 'Sections on this page');
+    rail.innerHTML = '<p class="sqrl-rail__cmd">traceroute sqrl</p><ol></ol>';
+    const ol = $('ol', rail);
+    const packet = document.createElement('span');
+    packet.className = 'sqrl-rail__packet';
+    packet.setAttribute('aria-hidden', 'true');
+    ol.appendChild(packet);
+    const links = hops.map((h) => {
+      const target = h.id || ($('h2[id]', h) || {}).id || '';
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${target}`;
+      a.innerHTML = '<span class="n"></span><span class="name"></span>';
+      $('.n', a).textContent = h.dataset.hop;
+      $('.name', a).textContent = h.dataset.hopName || '';
+      li.appendChild(a);
+      ol.appendChild(li);
+      return a;
+    });
+    document.body.appendChild(rail);
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const mid = window.innerHeight * 0.4;
+      let idx = 0;
+      hops.forEach((h, i) => { if (h.getBoundingClientRect().top <= mid) idx = i; });
+      links.forEach((a, i) => {
+        a.classList.toggle('is-active', i === idx);
+        a.classList.toggle('is-passed', i < idx);
+        if (i === idx) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
-    }, { threshold: 0.6 });
-    counters.forEach((c) => co.observe(c));
+      // the line fills from the first hop down to where the reader is
+      const first = links[0].getBoundingClientRect();
+      const cur = links[idx].getBoundingClientRect();
+      const top = ol.getBoundingClientRect().top;
+      packet.style.top = `${first.top + first.height / 2 - top}px`;
+      packet.style.height = `${cur.top - first.top}px`;
+      rail.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.35);
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
   }
 
   // ---------- Server map demo ----------
@@ -131,9 +166,9 @@
     const mark = (i) => {
       pins.forEach((p) => p.classList.toggle('is-active', p.dataset.i === i));
       rows.forEach((r) => {
-        const on = r.dataset.i === i;
-        r.classList.toggle('is-active', on);
-        r.setAttribute('aria-pressed', on ? 'true' : 'false');
+        const isOn = r.dataset.i === i;
+        r.classList.toggle('is-active', isOn);
+        r.setAttribute('aria-pressed', isOn ? 'true' : 'false');
       });
     };
     const connect = (pin) => {
@@ -174,7 +209,7 @@
     rows.forEach((r) => {
       r.addEventListener('click', () => connect(pinFor(r)));
       // pointing at a city in the list lights up its pin on the map
-      const hover = (on) => () => pinFor(r).classList.toggle('is-hover', on);
+      const hover = (isOn) => () => pinFor(r).classList.toggle('is-hover', isOn);
       r.addEventListener('pointerenter', hover(true));
       r.addEventListener('pointerleave', hover(false));
       r.addEventListener('focus', hover(true));
@@ -184,6 +219,41 @@
       connect(pins.reduce((a, b) => (Number(b.dataset.ms) < Number(a.dataset.ms) ? b : a)));
     });
     offBtn.addEventListener('click', () => { disconnect(); fastestBtn.focus(); });
+  });
+
+  // ---------- Homepage competency table: filters ----------
+  $$('[data-sqrl-ctable]').forEach((box) => {
+    const filters = $('.sqrl-ctable__filters', box);
+    const rows = $$('tbody tr', box);
+    const empty = $('.sqrl-ctable__empty', box);
+    const count = $('.sqrl-ctable__count', box);
+    const text = $('[data-filter-text]', box);
+    let cat = '';
+    let level = '';
+    filters.hidden = false;
+    const apply = () => {
+      const q = text.value.trim().toLowerCase();
+      let shown = 0;
+      rows.forEach((r) => {
+        const ok = (!cat || r.dataset.cat === cat) && (!level || r.dataset.level === level) && (!q || r.dataset.name.includes(q));
+        r.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      empty.hidden = shown > 0;
+      count.textContent = `${shown} of ${rows.length} competencies`;
+    };
+    const group = (attr, setter) => {
+      const btns = $$(`[${attr}]`, box);
+      btns.forEach((b) => b.addEventListener('click', () => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        setter(b.getAttribute(attr));
+        apply();
+      }));
+    };
+    group('data-filter-cat', (v) => { cat = v; });
+    group('data-filter-level', (v) => { level = v; });
+    text.addEventListener('input', apply);
+    apply();
   });
 
   // ---------- Tech page: architecture boxes open their tab ----------
@@ -197,7 +267,7 @@
     });
   });
 
-  // ---------- Keyboard: ← → move between pages, / jumps to search ----------
+  // ---------- Keyboard: ← → move between pages, / jumps to search, t changes theme ----------
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     const t = e.target;
@@ -208,6 +278,8 @@
     if (e.key === '/') {
       const s = $$('.td-search__input').find((i) => i.offsetParent !== null);
       if (s) { e.preventDefault(); s.focus(); }
+    } else if (e.key === 't' || e.key === 'T') {
+      setTheme(order[(order.indexOf(current()) + 1) % order.length]);
     } else if (e.key === 'ArrowLeft') {
       const p = $('[data-sqrl-prev]');
       if (p) window.location.href = p.href;

@@ -2,7 +2,6 @@
        Built automatically from content/competencies/, so new pages show up here.
        The small badge on each link is that page's number of questions. */ -}}
 {{- $root := site.GetPage "/competencies" -}}
-{{- $icons := dict "Development" "fa-code" "Verification" "fa-vial-circle-check" "Design" "fa-pen-ruler" "Engineering" "fa-gears" -}}
 {{- $cats := slice -}}
 {{- range $root.Sections.ByWeight -}}
   {{- range .Sections.ByWeight -}}
@@ -15,7 +14,6 @@
   {{- range $level := $root.Sections.ByWeight }}{{ range $level.Sections }}{{ if eq .LinkTitle $cat }}{{ $total = add $total (len .Pages) }}{{ end }}{{ end }}{{ end }}
   <div class="sqrl-card sqrl-card--list">
     <div class="sqrl-card__head">
-      <div class="sqrl-card__icon"><i class="fas {{ index $icons $cat | default "fa-circle" }}"></i></div>
       <span class="sqrl-card__count">{{ $total }}</span>
     </div>
     <h3>{{ $cat }}</h3>

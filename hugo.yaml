@@ -73,12 +73,13 @@ params:
 
   ui:
     navbar_logo: false
-    navbar_theme: dark
     breadcrumb_disable: false
     sidebar_menu_compact: false
     sidebar_menu_foldable: true
     sidebar_search_disable: false
-    showLightDarkModeMenu: true
+    # Docsy's light/dark menu is off: SQrL has its own theme picker in the
+    # top bar (see layouts/_partials/sqrl/theme-picker.html).
+    showLightDarkModeMenu: false
     feedback:
       enable: false
     readingtime:

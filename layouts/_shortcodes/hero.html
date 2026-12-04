@@ -1,0 +1,51 @@
+{{- /* SQrL: the top of the homepage.
+       Left: the wordmark, the tagline and whatever is written between {{< hero >}} and {{< /hero >}}.
+       Right: a small demo of what a website and the local Wi-Fi can see, with SQrL off and on.
+       The addresses are from the IP ranges reserved for examples (RFC 5737), not the visitor's own.
+       Usage: {{< hero tagline="..." meta="CSC-324 · Grinnell College · 2026" >}} ... {{< /hero >}} */ -}}
+{{- $tagline := .Get "tagline" -}}
+{{- $meta := split (.Get "meta" | default "") " · " -}}
+<header class="sqrl-hero" id="top" data-hop="00" data-hop-name="you">
+  <div class="sqrl-hero__grid">
+    <div class="sqrl-hero__main">
+      {{- with $meta }}
+      <p class="sqrl-hero__meta">{{ range . }}<span>{{ . }}</span>{{ end }}</p>
+      {{- end }}
+      <h1 class="sqrl-wordmark"><span class="visually-hidden">SQrL</span><span aria-hidden="true">S</span><span aria-hidden="true">Q</span><span aria-hidden="true">r</span><span aria-hidden="true">L</span></h1>
+      {{- with $tagline }}
+      <p class="sqrl-hero__tagline">{{ . }}</p>
+      {{- end }}
+      {{ .Inner }}
+    </div>
+
+    <section class="sqrl-demo" data-sqrl-demo aria-labelledby="sqrl-demo-title">
+      <div class="sqrl-demo__bar">
+        <h2 class="sqrl-demo__title" id="sqrl-demo-title">Who can see what</h2>
+        <button type="button" class="sqrl-switch" role="switch" aria-checked="false" data-sqrl-switch>
+          <span class="sqrl-switch__track" aria-hidden="true"><span class="sqrl-switch__knob"></span></span>
+          <span class="sqrl-switch__text">SQrL <b data-off="off" data-on="on">off</b></span>
+        </button>
+      </div>
+
+      <div class="sqrl-demo__block">
+        <h3 class="sqrl-demo__label">A website you visit sees</h3>
+        <dl class="sqrl-demo__rows">
+          <div><dt>IP address</dt><dd data-off="198.51.100.24" data-on="203.0.113.7">198.51.100.24</dd></div>
+          <div><dt>Location</dt><dd data-off="Grinnell, Iowa" data-on="Frankfurt, Germany">Grinnell, Iowa</dd></div>
+          <div><dt>Network</dt><dd data-off="Campus Wi-Fi" data-on="A SQrL server">Campus Wi-Fi</dd></div>
+        </dl>
+      </div>
+
+      <div class="sqrl-demo__block">
+        <h3 class="sqrl-demo__label">The café Wi-Fi sees</h3>
+        <ol class="sqrl-demo__log">
+          <li><span data-off="DNS" data-on="UDP">DNS</span><code data-off="canvas.grinnell.edu" data-on="203.0.113.7:51820 · 9f3a…c2e1" data-scramble>canvas.grinnell.edu</code></li>
+          <li><span data-off="DNS" data-on="UDP">DNS</span><code data-off="mail.google.com" data-on="203.0.113.7:51820 · 41d0…7b9a" data-scramble>mail.google.com</code></li>
+          <li><span data-off="DNS" data-on="UDP">DNS</span><code data-off="open.spotify.com" data-on="203.0.113.7:51820 · e87c…05fd" data-scramble>open.spotify.com</code></li>
+        </ol>
+      </div>
+
+      <p class="sqrl-demo__note">A demo with example addresses. It isn’t reading your connection.</p>
+    </section>
+  </div>
+</header>

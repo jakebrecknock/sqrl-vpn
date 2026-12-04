@@ -1,4 +1,4 @@
-{{/* SQrL: site interactions (scroll reveals, map demo, progress bar, keyboard navigation). */ -}}
+{{/* SQrL: site interactions (theme picker, hero switch, route rail, map demo, table filters, keyboard). */ -}}
 {{ with resources.Get "js/sqrl.js" -}}
   {{ $js := . | js.Build (dict "minify" true "target" "es2018") | fingerprint -}}
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>

@@ -1,7 +1,29 @@
-{{/* SQrL: web fonts (Space Grotesk for headings, Inter for text) and a flag so
-     scroll animations only run when JavaScript is available. */ -}}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<meta name="theme-color" content="#0b1220">
-<script>document.documentElement.classList.add('sqrl-js');</script>
+{{/* SQrL: fonts (served from static/fonts, no outside requests) and the colour theme.
+     The theme is set here, before the page draws, so it never flashes the wrong colours.
+     Themes: daylight, night, terminal, blueprint (see assets/scss/_styles_project.scss). */ -}}
+<link rel="preload" href="{{ "fonts/archivo-wdth.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Archivo SQrL';src:url({{ "fonts/archivo-wdth.woff2" | relURL }}) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Plex Sans';src:url({{ "fonts/plex-sans-400.woff2" | relURL }}) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex Sans';src:url({{ "fonts/plex-sans-400-italic.woff2" | relURL }}) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Plex Sans';src:url({{ "fonts/plex-sans-500.woff2" | relURL }}) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Plex Sans';src:url({{ "fonts/plex-sans-600.woff2" | relURL }}) format('woff2');font-weight:600 700;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url({{ "fonts/plex-mono-400.woff2" | relURL }}) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url({{ "fonts/plex-mono-500.woff2" | relURL }}) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url({{ "fonts/plex-mono-600.woff2" | relURL }}) format('woff2');font-weight:600 700;font-display:swap}
+</style>
+<meta name="theme-color" content="#f2f3ef">
+<script>
+(function () {
+  var themes = { daylight: ['light', '#f2f3ef'], night: ['dark', '#101215'], terminal: ['dark', '#060906'], blueprint: ['dark', '#0f3460'] };
+  var t = null;
+  try { t = localStorage.getItem('sqrl-theme'); } catch (e) {}
+  if (!themes[t]) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'daylight';
+  var h = document.documentElement;
+  h.setAttribute('data-sqrl-theme', t);
+  h.setAttribute('data-bs-theme', themes[t][0]);
+  h.classList.add('sqrl-js');
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', themes[t][1]);
+})();
+</script>

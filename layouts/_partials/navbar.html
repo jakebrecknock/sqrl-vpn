@@ -1,4 +1,4 @@
-{{/* Copied from Docsy (@docsy/theme 0.18.0) with one change, marked "SQrL" below. */ -}}
+{{/* Copied from Docsy (@docsy/theme 0.18.0) with two changes, marked "SQrL" below. */ -}}
 {{ $cover := and
     (.HasShortcode "blocks/cover")
     (not .Site.Params.ui.navbar_translucent_over_cover_disable)
@@ -66,6 +66,10 @@
         {{ partial "navbar-lang-selector.html" . -}}
       </li>
       {{ end -}}
+      {{/* SQrL: colour theme picker */ -}}
+      <li class="nav-item sqrl-themes-item">
+        {{ partial "sqrl/theme-picker.html" . }}
+      </li>
       {{- $darkMode := partialCached "dark-mode-config.html" "dark-mode-global" -}}
       {{ if $darkMode.showMenu -}}
       <li class="nav-item td-navbar__light-dark-menu">

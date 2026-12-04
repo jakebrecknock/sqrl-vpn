@@ -1,0 +1,126 @@
+// ---------- Colour themes ----------
+// Each theme is a set of CSS custom properties on <html data-sqrl-theme="...">.
+// The picker in the top bar (and the "t" key) switches between them.
+// Daylight is also the default when JavaScript is off.
+//
+// bg      page background            ink     main text
+// bg-2    alternate band / code      ink-2   secondary text
+// panel   boxes that hold controls   rule    hairlines; rule-2 stronger lines
+// accent  signal colour (fills)      on-accent  text on an accent fill
+// link    links and accent text      dots    the world map
+// t1..t4  speed tiers: fastest, fast, slow, slowest
+
+$sqrl-themes: (
+  daylight: (
+    scheme: light,
+    bg: #f2f3ef, bg-2: #e7e9e3, panel: #fafaf8,
+    ink: #121417, ink-2: #50565d,
+    rule: #c9ccc4, rule-2: #8d938b,
+    accent: #e0531a, on-accent: #ffffff, link: #b23a0b,
+    dots: #a3a9a1,
+    t1: #15804a, t2: #5c8a10, t3: #b06d00, t4: #c2361b,
+  ),
+  night: (
+    scheme: dark,
+    bg: #101215, bg-2: #171a1e, panel: #14171b,
+    ink: #ebe9e4, ink-2: #a3a8af,
+    rule: #2a2f35, rule-2: #4b525a,
+    accent: #ff6b2c, on-accent: #101215, link: #ff9461,
+    dots: #3c434b,
+    t1: #4ade80, t2: #bef264, t3: #fbbf24, t4: #f87171,
+  ),
+  terminal: (
+    scheme: dark,
+    bg: #060906, bg-2: #0c130c, panel: #081008,
+    ink: #b6f2a8, ink-2: #74a96b,
+    rule: #1c341c, rule-2: #346034,
+    accent: #ffcc33, on-accent: #060906, link: #ffcc33,
+    dots: #284a28,
+    t1: #7cfc8a, t2: #d0f56b, t3: #ffcc33, t4: #ff6b5b,
+  ),
+  blueprint: (
+    scheme: dark,
+    bg: #0f3460, bg-2: #123c6d, panel: #0e3866,
+    ink: #eef4ff, ink-2: #aac3e8,
+    rule: #2f5888, rule-2: #5b83b6,
+    accent: #ffd23f, on-accent: #0f3460, link: #ffd23f,
+    dots: #4a73a6,
+    t1: #7ef0a7, t2: #d8f27e, t3: #ffd23f, t4: #ff9480,
+  ),
+);
+
+@function sqrl-rgb($c) {
+  @return #{red($c)}, #{green($c)}, #{blue($c)};
+}
+
+@mixin sqrl-theme-vars($t) {
+  --sqrl-bg: #{map-get($t, bg)};
+  --sqrl-bg-2: #{map-get($t, bg-2)};
+  --sqrl-panel: #{map-get($t, panel)};
+  --sqrl-ink: #{map-get($t, ink)};
+  --sqrl-ink-2: #{map-get($t, ink-2)};
+  --sqrl-rule: #{map-get($t, rule)};
+  --sqrl-rule-2: #{map-get($t, rule-2)};
+  --sqrl-accent: #{map-get($t, accent)};
+  --sqrl-on-accent: #{map-get($t, on-accent)};
+  --sqrl-link: #{map-get($t, link)};
+  --sqrl-dots: #{map-get($t, dots)};
+  --sqrl-t1: #{map-get($t, t1)};
+  --sqrl-t2: #{map-get($t, t2)};
+  --sqrl-t3: #{map-get($t, t3)};
+  --sqrl-t4: #{map-get($t, t4)};
+  --sqrl-accent-rgb: #{sqrl-rgb(map-get($t, accent))};
+  --sqrl-ink-rgb: #{sqrl-rgb(map-get($t, ink))};
+
+  // Hand the theme to Bootstrap / Docsy too
+  --bs-body-bg: #{map-get($t, bg)};
+  --bs-body-bg-rgb: #{sqrl-rgb(map-get($t, bg))};
+  --bs-body-color: #{map-get($t, ink)};
+  --bs-body-color-rgb: #{sqrl-rgb(map-get($t, ink))};
+  --bs-emphasis-color: #{map-get($t, ink)};
+  --bs-emphasis-color-rgb: #{sqrl-rgb(map-get($t, ink))};
+  --bs-heading-color: #{map-get($t, ink)};
+  --bs-secondary-color: #{map-get($t, ink-2)};
+  --bs-secondary-bg: #{map-get($t, bg-2)};
+  --bs-tertiary-bg: #{map-get($t, bg-2)};
+  --bs-tertiary-color: #{map-get($t, ink-2)};
+  --bs-border-color: #{map-get($t, rule)};
+  --bs-border-color-translucent: #{map-get($t, rule)};
+  --bs-link-color: #{map-get($t, link)};
+  --bs-link-color-rgb: #{sqrl-rgb(map-get($t, link))};
+  --bs-link-hover-color: #{map-get($t, ink)};
+  --bs-link-hover-color-rgb: #{sqrl-rgb(map-get($t, ink))};
+  --bs-primary: #{map-get($t, link)};
+  --bs-primary-rgb: #{sqrl-rgb(map-get($t, link))};
+  --bs-code-color: #{map-get($t, ink)};
+  --bs-highlight-bg: #{rgba(map-get($t, accent), 0.25)};
+  --bs-focus-ring-color: #{rgba(map-get($t, accent), 0.45)};
+  color-scheme: map-get($t, scheme);
+}
+
+:root {
+  @include sqrl-theme-vars(map-get($sqrl-themes, daylight));
+  --sqrl-nav-h: 4rem;
+}
+@each $name, $t in $sqrl-themes {
+  :root[data-sqrl-theme='#{$name}'] {
+    @include sqrl-theme-vars($t);
+  }
+}
+
+// Swatches in the theme picker show each theme's background and accent
+@each $name, $t in $sqrl-themes {
+  .sqrl-swatch--#{$name} {
+    --sw-bg: #{map-get($t, bg)};
+    --sw-ink: #{map-get($t, ink)};
+    --sw-accent: #{map-get($t, accent)};
+  }
+}
+
+// Changing theme fades the colours instead of snapping
+.sqrl-theme-fade,
+.sqrl-theme-fade *,
+.sqrl-theme-fade *::before,
+.sqrl-theme-fade *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease !important;
+}

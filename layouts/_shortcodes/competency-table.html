@@ -1,0 +1,60 @@
+{{- /* SQrL: every competency in one table on the homepage, built from content/competencies/.
+       With JavaScript, the buttons and the box above it filter the rows. */ -}}
+{{- $root := site.GetPage "/competencies" -}}
+{{- $cats := slice -}}
+{{- range $root.Sections.ByWeight -}}
+  {{- range .Sections.ByWeight -}}
+    {{- if not (in $cats .LinkTitle) -}}{{- $cats = $cats | append .LinkTitle -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $levels := slice -}}
+{{- range $root.Sections.ByWeight }}{{ $levels = $levels | append .LinkTitle }}{{ end -}}
+<div class="sqrl-ctable" data-sqrl-ctable>
+  <div class="sqrl-ctable__filters" hidden>
+    <div class="sqrl-ctable__group" role="group" aria-label="Filter by area">
+      <button type="button" class="sqrl-chip" data-filter-cat="" aria-pressed="true">All</button>
+      {{- range $cats }}
+      <button type="button" class="sqrl-chip" data-filter-cat="{{ . }}" aria-pressed="false">{{ . }}</button>
+      {{- end }}
+    </div>
+    <div class="sqrl-ctable__group" role="group" aria-label="Filter by level">
+      <button type="button" class="sqrl-chip" data-filter-level="" aria-pressed="true">Both</button>
+      {{- range $levels }}
+      <button type="button" class="sqrl-chip" data-filter-level="{{ . }}" aria-pressed="false">{{ . }}</button>
+      {{- end }}
+    </div>
+    <label class="sqrl-ctable__search">
+      <span class="visually-hidden">Filter competencies by name</span>
+      <input type="search" placeholder="Filter by name" autocomplete="off" data-filter-text>
+    </label>
+  </div>
+  <table class="sqrl-ctable__table">
+    <thead>
+      <tr><th scope="col">No.</th><th scope="col">Competency</th><th scope="col">Area</th><th scope="col">Level</th><th scope="col">Questions</th></tr>
+    </thead>
+    <tbody>
+    {{- $n := 0 }}
+    {{- range $cat := $cats }}
+      {{- range $level := $root.Sections.ByWeight }}
+        {{- range $level.Sections }}
+          {{- if eq .LinkTitle $cat }}
+            {{- range .Pages.ByWeight }}
+              {{- $n = add $n 1 }}
+              {{- $q := len (findRE `sqrl-question` .Content) }}
+      <tr data-cat="{{ $cat }}" data-level="{{ $level.LinkTitle }}" data-name="{{ lower .LinkTitle }}">
+        <td class="sqrl-ctable__n">{{ printf "%02d" $n }}</td>
+        <th scope="row"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></th>
+        <td>{{ $cat }}</td>
+        <td>{{ $level.LinkTitle }}</td>
+        <td class="sqrl-ctable__q">{{ $q }}</td>
+      </tr>
+            {{- end }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    </tbody>
+  </table>
+  <p class="sqrl-ctable__empty" hidden>Nothing matches that filter.</p>
+  <p class="sqrl-ctable__count" aria-live="polite"></p>
+</div>
