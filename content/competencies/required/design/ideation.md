@@ -13,10 +13,10 @@ description: "Identify relevant artifacts from the human-centered design process
 
 ## What techniques did you use to discover solutions to users’ needs? {#q1 .sqrl-question}
 
-<!-- Your answer to question 1 -->
+We used peer to peer brainstorming, and worst case scenario simulations where we though what users needed and what they really didn't. We ended up coming to the conclusion that we would not keep browsing logs, and advanced features would default to off. 
 
 
 
 ## From ideation, what are the must have features/components/etc. of your project? Why are they must haves? {#q2 .sqrl-question}
 
-<!-- Your answer to question 2 -->
+The must have features that we were able to get from our ideation were live time stats so that users can see what is going on on their server or any others that we have up, safe default settings, and fast and secure connection. These are all must haves of any good VPN, but for us we need to make sure that we take into account what our users want because we are a small operation - that's why we needed to do live stats, it was something brought up by interviewees. Safe default settings is a must have because we want to ensure that every user is always protected and that somebody with no previous VPN knowledge can operate our app easily. Finally, a must have of any VPN is that the connection is secure and fast, but for us it was definitely important because we needed to make sure that as a small operation we had something to stand out with and a strong connection is how we can do that. 
