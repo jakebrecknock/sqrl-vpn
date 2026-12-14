@@ -22,6 +22,6 @@ I think we could have done better with our commits - too often we commit large a
 
 
 
-## What, if anything, got in the way of integrating these process into your workflow? {#q3 .sqrl-question}
+## What, if anything, got in the way of integrating these processes into your workflow? {#q3 .sqrl-question}
 
-<!-- Your answer to question 3 -->
+There really wasn't any super big hiccups regarding these processes, but I think that scheduling conflicts meant meeting as a team to review code or answer questions could sometimes be tough. I also think that testing was something I hadn't done on a large scale before with python so that created a learning curve for me as well. We addressed both of these issues pretty well though, we managed to meet as much as possible, stayed in very good message communication, and I worked with Claude on the testing to teach myself and to make sure it was of the quality we expected of a SWE. 
