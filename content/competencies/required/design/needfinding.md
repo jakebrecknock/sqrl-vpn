@@ -14,7 +14,7 @@ description: "Identify relevant artifacts from the human-centered design process
 ## What techniques did you employ to discover users’ needs? {#q1 .sqrl-question}
 
 <!-- Your answer to question 1 -->
-We used interviews as our main way of discovering users needs. We focused on what we could do to make using the VPN as simple as possible (mainly in regards to smart and safe default settings). You can check out my interview as well as the team's [here](fillin)!
+We used interviews as our main way of discovering users needs. We focused on what we could do to make using the VPN as simple as possible (mainly in regards to smart and safe default settings). You can check out my interview as well as the team's [here](/sqrl-vpn/interviews.txt)!
 
 
 ## What did you learn about users’ needs from this process that you did not know beforehand? {#q2 .sqrl-question}
