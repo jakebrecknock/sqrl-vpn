@@ -13,7 +13,7 @@ description: "Identify relevant artifacts from the human-centered design process
 
 ## What design questions did your intend to answer with your prototype(s). {#q1 .sqrl-question}
 
-The main design questions we set out to answer were where should settings be and how should they be presented to the user, and what operation of the VPN should look like in terms of turning it on and getting connected to a server. 
+The main design questions we set out to answer were where should settings be and how should they be presented to the user, and what operation of the VPN should look like in terms of turning it on and getting connected to a server. [Check it out!](https://claude.ai/code/artifact/38995759-7307-4d6d-8ccc-e7020914f504)
 
 
 
