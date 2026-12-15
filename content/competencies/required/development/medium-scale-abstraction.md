@@ -19,7 +19,29 @@ The connectable_servers and location_status views abstract away the logic for de
 
 ## How does it mechanically achieve abstraction? {#q2 .sqrl-question}
 
-connectable_servers joins the server, location, and current-statistics tables before filtering by server status, location availability, health, capacity, and statistics freshness. Location_status builds on that view by using SQL aggregation and CASE expressions to calculate the best latency. 
+`connectable_servers` joins the server, location, and current-statistics tables before filtering by server status, location availability, health, capacity, and statistics freshness. All of this is contained in one SQL view: 
+`CREATE VIEW connectable_servers AS
+SELECT s.id AS server_id,
+       s.location_id,
+       s.hostname,
+       s.endpoint_host,
+       s.endpoint_port,
+       s.wg_public_key,
+       st.latency_ms,
+       st.load_percent,
+       st.active_peers,
+       s.max_peers
+  FROM servers s
+  JOIN locations l
+    ON l.id = s.location_id AND l.enabled = 1
+  JOIN server_stats_current st
+    ON st.server_id = s.id
+ WHERE s.status = 'active'
+   AND st.healthy = 1
+   AND st.updated_at >=
+       strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-30 seconds')
+   AND st.active_peers < s.max_peers;`
+The backend can then query that without repeating the joins and conditions. `location_status` builds on that view by using SQL aggregation and CASE expressions to calculate the best latency. The abstraction there comes from `MIN` (lowest latency finder), `AVG` (average load), and `COUNT` (a count of eligible servers. A `CASE` expression then handles conversions (eg latency -> speed).
 
 
 
