@@ -1,0 +1,84 @@
+So what were the bad parts about trying to use, specifically proton VPN?
+Um, it was confusing to use as a first time user. Um, most of the services seem to be paywalled.  
+Uh, and I can't do torrenting on it, which is my primary, uh, need for a VPN. 
+
+Hmm, what are the, what would you say were the better parts or if, if any? 
+Um...  It downloaded come fast. It's free, I guess it might be useful for people who have other needs for VPN. I'm not sure what this would be.  
+
+
+Okay. And, um... So, could you try, like, you don't have to know, but could you try to explain what a VPN is for or like how a VPN may or may not work?
+Um, that's such a great question. I mean, it changes like...  I don't understand exactly how it works, but I think it makes like... 
+Um, it makes it seem like your computer's in a different location.  I'm not sure how that works exactly with like Wi-Fi stuff.  
+But I think it just like... I don't know, it, like, protects, protects your location somehow. Or, like, your Internet activity.  
+That's my understanding of what a VPN is. 
+
+So, um, how often would would you use one if it had, um, quarantine capabilities? 
+Probably very frequently. 
+
+Okay, okay. And, um, what do you want or wish for out of a vpn? Like, more than, like, the experience that you just had, basically?
+ 
+Um, I think I would want it to be, like, simple and easy to use for someone who's not, like, knowledgeable about VPNs. 
+Um, and above all, I would want it to be free because I probably would not pay for a VPN service. 
+And I would want it to allow me to torrent stuff.
+
+
+Hi Ian, can I get a quick introduction from you? What’s your name, major, where are you from?
+
+Yeah, I’m Ian O’Loughlin, I’m from Cedar Falls here in Iowa, I’m an econ and psych double major with a GDS concentration. 
+
+Great, so I’m going to be asking you some questions concerning both general VPN installation and use and also more specific product features you would look for. 
+
+Sounds good, I’m ready. 
+ How easy is it to download a VPN? 
+
+It took me like 10 minutes.
+
+Okay, what steps did you go through to download it? 
+ It's a VPN that I paid for. So they like walk you through it. It was, and I don't know the technical terms, but I'm pretty sure I just downloaded to my computer, then dragged one file to another spot, and then there was like a downloader thing, and then, I don't know, it ended up on my computer. 
+
+Okay, sounds good. What are the pros and cons that you see of using a VPN?  And how often do you use it? 
+
+I don't use it super often. I just got to feel like I had a bit more security and to access stuff on streaming services, but then a lot of streaming services started to crack down.  So, for me, one of the big cons is you have it on a bunch of well known streaming services that immediately are like, no, you can't use us while having a VPN activated. 
+
+Do you know what a VPN fundamentally does when you downloaded it?  Or have you just heard enough to get a rough idea and then think that's good enough? 
+ Yeah, I just had a rough idea of what does. I definitely heard things that I thought would be helpful or like interesting and I just downloaded it based off of that. 
+
+Okay, the next question is, you kind of touched on it, but sort of when, why, and how often do you actually use the VPN? 
+ Yeah, I got it. Like, a couple months ago, um, and I got it for screaming stuff. Uh, so that I could watch some World Cup games and then I kept it because I heard it was good for security. So I have it on, like, just in the background, but I don't really use it most of the time because I just have to turn it off when I go on to, like, a website that recognizes it.
+ When you say security, what is it that you think security is and what do you think it does for you? 
+
+I thought it just hides your IP better. I really don’t know exactly, to be honest I just buy into the propaganda that it keeps your data more safe, more encrypted or something.  
+
+Are you concerned personally about your data being unencrypted or your data being stolen? Is that something that you are consciously thinking about, or is it something that you know there's an option to try and keep data more safe so you're just doing it because you can? 
+
+Honestly, there was one day that I was like, a little bit concerned about it. And so then I got a VPN. and then I haven't been, other than that, one day, I haven't been a little interested. 
+
+Okay.  Cool. So I know one thing you talked about was that you have to turn it off a lot for certain sites that use VPN blockers.  The goal of our project is to create a VPN and a then a server for that VPN to exist on, and the way that most VPN blockers work is that they block known VPN servers. We would not be using a known server which means that it wouldn't be recognized by blockers. Is that something that would make a VPN something that you would more likely keep turned on all the time? 
+
+100%. That would be like a game changer.  I would actually do what I wanted to do. I don’t really ever want to turn my VPN off because I’d rather be safe than sorry, but having to turn it off every time I want to like watch a show is super annoying and means that half the time I could have it on, I don’t. 
+
+What other features besides the ability to have it turned on more frequently would you be looking for? 
+ Definitely a variety of locations. I mean, for streaming, which is like the main thing that I like to use my VPN for, having a ton of unique locations to connect to gives me more options for things to watch. 
+
+Awesome, thank you.
+
+
+How's downloading a VPN? 
+
+Um, uh, I'm very repulsed by the idea of downloading a VPN because they all make you pay money.
+
+What are some pros and cons of any VPNs that you have used?
+
+I think I've used express VPN. They have the 1st 2 or 3 months off, which I really liked. Their pro was that they were very fast and excessive and easy to use. Their con was that I had to use money, but, like, there wasn't any other, like, complaint when it came to the express VPN. 
+
+Do you know what a VPN does? 
+
+Yes. So it's basically like, uh, software that kind of connects you to a different IP address using a physical server in different places. So you're essentially hooking up to Wi-Fi from different places. 
+
+When, why, and how often do you use a VPN? 
+
+Um, I mainly used it for research purposes back in South Korea to some restricted material I could not access back in South Korea. Um, so yeah, um, I used to have around 2 or 3 times a week. Yes.
+
+Do you want any other features in a VPN? 
+
+Um, That's a good question. Um. I think, I think a lot of Korean gamers use VPN to play video games in the American or other servers. And they complain a lot about, like, lower ping, like, lower, lower internet, lower, lower reaction speeds when it comes to gaming. So, if some insane VPN had the ability to, like, have no lag when it comes to gaming, it would be pretty popular. Awesome. Thank you. That's it. Yeah.
