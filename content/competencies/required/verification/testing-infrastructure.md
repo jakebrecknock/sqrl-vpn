@@ -19,4 +19,11 @@ The suite runs through one command: `python -m unittest discover -s tests -v`. T
 
 ## Describe a specific occurrence in which your testing infrastructure saved you and/or your team work? {#q2 .sqrl-question}
 
-The stale-statistics test is an example of the protection our testing suite offers, and it saved my work a couple times. The test itself creates a server without statistics and then checks to make sure that server's location is unavailable. It then adds a 20 ms measurement and checks that the location becomes fastest before changing the timestamp to an old date and then marking the server as unavailable again. This infrastructure saved me from allowing stale data to permeate into the UI. Due to the fact that our code was so modular and the database was finished well before the backend, there was never really live data until the very end of the project, but having a comprehensive testing suite really allowed me to ensure that when Leo made the connection between database and backend, it would be as smooth as possible. 
+`def test_no_stats_or_stale_stats_means_unavailable(self):
+    srv = add_server(self.db)
+    self.assertEqual(self.tier()["speed_tier"], "unavailable")
+    self.upsert(srv, 20)
+    self.assertEqual(self.tier()["speed_tier"], "fastest")
+    self.upsert(srv, 20, updated_at=OLD)
+    self.assertEqual(self.tier()["speed_tier"], "unavailable")`
+This test checks a server with no stats, fresh stats, and stale stats. It first checks that the location is unavailable, then adds a fresh 20 ms measurement and check that the speed tier registers that as "fastest". Finally, it replaces the timestamp with `OLD` and checks that the location becomes unavailable again. Changing the timestamp directly allowed me to test the stale data handling without waiting for the measurements to actually expire and without needing a working VPN server. This saved me on a few occasions because of the fact that I was waiting for the backend and server to be set up and would otherwise have been unable to see if code was working - essentially this just made the whole backend -> database connection slot together in one shot rather than extensive testing needing to be done at that join. 
