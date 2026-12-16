@@ -26,9 +26,13 @@ Within the data tier, I used two smaller patterns:
 ## What components result from this pattern in your program? {#q2 .sqrl-question}
 
 **Client App:** has a map of server locations with speed ratings, buttons and generated WireGuard keys per device so that the key doesn't leave
+
 **Backend API:** handles the accounts and sign in tasks, picks the best server, and gives the app what is needs to connect to that server. Any query that touches user data is limited to the signed user for security. 
+
 **Server Monitor:** is a background task that is in the backend to check the servers on some clock cycle to confirm latency, (total) load, and peer count. 
+
 **Database:** has ten tables split into user side and server side plus 4 views and triggers that enforce rules (like the device limit). 
+
 **Servers:** are WireGuard endpoints that enforce the rules. 
 
 
