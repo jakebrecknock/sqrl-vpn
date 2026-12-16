@@ -13,8 +13,7 @@ description: "Choose a part of the project that you (co-)wrote that employs medi
 
 ## What functionality does your code sample abstract away? {#q1 .sqrl-question}
 
-The connectable_servers and location_status views abstract away the logic for determining which servers are actually available at any given time and how their performance should appear to users. Rather than repeated joins, callers query through these views for eligible servers. 
-
+The `connectable_servers` and `location_status` vies abstract away the logic for determining which servers are actually available at any given time and how their performance should appear to the user. Rather than requiring callers to repeatedly perform joins and filtering conditions, these views provide a consistent interface for retrieving eligible servers and summarizing their availability. 
 
 
 ## How does it mechanically achieve abstraction? {#q2 .sqrl-question}
@@ -41,10 +40,10 @@ SELECT s.id AS server_id,
    AND st.updated_at >=
        strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-30 seconds')
    AND st.active_peers < s.max_peers;`
-The backend can then query that without repeating the joins and conditions. `location_status` builds on that view by using SQL aggregation and CASE expressions to calculate the best latency. The abstraction there comes from `MIN` (lowest latency finder), `AVG` (average load), and `COUNT` (a count of eligible servers. A `CASE` expression then handles conversions (eg latency -> speed).
+The backend can then query that without repeating the joins and conditions. `location_status` builds on that view by using SQL aggregation and CASE expressions to calculate the best latency. The abstraction there comes from `MIN` (lowest latency finder), `AVG` (average load), and `COUNT` (a count of eligible servers. A CASE expression then handles conversions (eg latency -> speed).
 
 
 
 ## What purpose does this abstraction serve in your larger program? {#q3 .sqrl-question}
 
-These views give the backend a consistent interface for server selection and location reporting and they centralize eligibility and presentation rules which makes any future changes much easier to maintain The backend can request suitable connection options without having to independently rebuild the database's filtering logic. 
+These views give the backend a consistent interface for server selection and location reporting and they centralize eligibility and presentation rules which makes any future changes much easier to maintain. Once the database is fully integrated with the Go backend, it will be able to request suitable connection options without independently rebuilding the database's logic. 
