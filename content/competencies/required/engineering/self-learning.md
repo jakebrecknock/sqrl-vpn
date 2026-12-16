@@ -47,4 +47,4 @@ Overall, the database is so easy to setup and test, that the pros outweigh the c
 
 SQLite turns foreign keys off by default and the setting resets on every new connection. This made rules like deleting a user delete their devices or not deleting a server with somebody connected are just ignored unless every connection turns them on. In addition, 'PRAGMA foreign_keys' does nothing if it is run inside a transaction so it cannot just exist at the top of the file.
 
-The resolution was that every single connection goes through the helper function 'connect' which turns foreign keys on before anything else is able to run. I would tell the team to never open the database file directly with your own connection code, and to go through the helper. 
+The resolution was that connections made through the Python tooling use the helper function `connect()` which turns foreign keys on before anything else is able to run. I would tell the team to never open the database file directly with your own connection code, and to go through the helper. 
