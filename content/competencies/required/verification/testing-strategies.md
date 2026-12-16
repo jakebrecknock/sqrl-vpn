@@ -13,7 +13,7 @@ description: "Identify a component of your project that you were responsible for
 
 ## According to code coverage tools, what aspects of this component are covered with tests? {#q1 .sqrl-question}
 
-My 35 unit tests cover 43% of the script and the e2e steps on GitHub Actions workflow runs brings the coverage up to 81%. 
+My 35 unit tests cover 47% of the script (`sqrl_db.py`) and the e2e steps on GitHub Actions workflow runs brings the coverage up to 81%. 
 
 
 
@@ -24,7 +24,7 @@ The tests are unit/integration tests and an e2e smoke test in CI. The 35 python 
 
 ## For code that is not covered by tests, why did you not cover them? {#q3 .sqrl-question}
 
-My testing focused on the schema constraints, server-selection rules, and development simulator. This left some error handling branches without dedicated tests. Two of these were the minimum SQLite version check (not needed because of the plans to phase out SQLite anyways), and the transaction rollback (ended up deciding against a paid interface so this test remained unnecessary). The version check stops if the SQLite version was too old: 
+My testing focused on the schema constraints, server-selection rules, and development simulator. This left some error handling branches without dedicated tests. Two of these were the minimum SQLite version check (not needed because of the plans to phase out SQLite anyways), and the transaction rollback mechanism (ended up deciding against a paid interface so this test remained unnecessary). The version check stops if the SQLite version was too old: 
 `MIN_SQLITE = (3, 37, 0)  # STRICT tables
 def require_sqlite() -> None:
     if sqlite3.sqlite_version_info < MIN_SQLITE:
