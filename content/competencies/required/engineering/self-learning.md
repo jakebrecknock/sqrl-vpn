@@ -21,7 +21,7 @@ The database stores the following:
 - **Settings:** one row for every user with their defaults that we predetermined.
 - **Servers/Live Status:** the map locations, every available server, its encrypted key, and latency/latency load.
 
-This file is then read and written to by the Go backend which handles updates and all live time data. 
+The file is currently read through the Python database tooling and provides persistent storage for the Go backend upon integration.
 
 
 ## Evaluate how useful the tool was in your work. What were its strengths and weaknesses, especially in comparison with other tools you have used. {#q2 .sqrl-question}
